@@ -9,6 +9,7 @@ type Deck = typeof decks.$inferSelect;
 
 type Props = {
     decks: Deck[];
+    slotId?: string;
     tags: string[];
     search: string;
     selectedTag: string;
@@ -19,6 +20,7 @@ type Props = {
 
 export function CatalogClient({
                                   decks,
+                                    slotId,
                                   tags,
                                   search,
                                   selectedTag,
@@ -47,6 +49,8 @@ export function CatalogClient({
 
         router.push(`${pathname}?${params.toString()}`);
     }
+
+
 
     return (
         <main>
@@ -85,16 +89,17 @@ export function CatalogClient({
             <p>{total} decks found</p>
 
             <div>
-                {decks.map((deck) => (
-                    <Link
-                        key={deck.id}
-                        href={`/deck/${deck.id}`}
-                    >
-                        <div>
+                {decks.map((deck) => {
+                    const href = slotId
+                        ? `/deck/${deck.id}?slotId=${encodeURIComponent(slotId)}`
+                        : `/deck/${deck.id}`;
+
+                    return (
+                        <Link key={deck.id} href={href}>
                             {deck.name}
-                        </div>
-                    </Link>
-                ))}
+                        </Link>
+                    );
+                })}
             </div>
 
             <div>
