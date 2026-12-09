@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-// in real thing params from slug and server actions will bring this
+// in real thing params and server actions will bring this
 const questions = [
     {id: 1, question: "cat", options: ["chat", "chien", "oiseau", "cochon"], answer: "cat"},
     {id: 2, front: "dog", back: "chien"},
