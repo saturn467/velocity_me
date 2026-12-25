@@ -2,7 +2,7 @@ import { getCatalog } from "@/lib/catalog/get-catalog";
 //what goes in here depends on the rest of the placeholder data for everything else
 import { db } from "@/lib/db";
 import { decks } from "@/lib/db/schema";
-import { CatalogClient } from "./CatalogClient";
+import { DecksClient } from "./decksClient";
 
 type Props = {
     searchParams: Promise<{
@@ -29,7 +29,7 @@ export default async function CatalogPage({ searchParams }: Props) {
     ]);
 
     return (
-        <CatalogClient
+        <DecksClient
             decks={catalog.decks}
             tags={tags.map((item) => item.tag).filter(Boolean)}
             search={search}

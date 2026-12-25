@@ -18,7 +18,7 @@ type Props = {
     total: number;
 };
 
-export function CatalogClient({
+export function DecksClient({
                                   decks,
                                     slotId,
                                   tags,
