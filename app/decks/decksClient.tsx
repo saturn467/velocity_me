@@ -1,126 +1,85 @@
 "use client";
 
-import { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import type { decks } from "@/lib/db/schema";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-
-type Deck = typeof decks.$inferSelect;
+import type { PlaceholderDeck } from "@/public/data";
 
 type Props = {
-    decks: Deck[];
+    decks: PlaceholderDeck[];
     slotId?: string;
-    tags: string[];
-    search: string;
-    selectedTag: string;
-    currentPage: number;
-    totalPages: number;
-    total: number;
 };
 
-export function DecksClient({
-                                  decks,
-                                    slotId,
-                                  tags,
-                                  search,
-                                  selectedTag,
-                                  currentPage,
-                                  totalPages,
-                                  total,
-                              }: Props) {
-    const router = useRouter();
-    const pathname = usePathname();
+export function DecksClient({ decks, slotId }: Props) {
+    const [search, setSearch] = useState("");
+    const [selectedTheme, setSelectedTheme] = useState("");
 
-    const [searchInput, setSearchInput] = useState(search);
-    const [tagInput, setTagInput] = useState(selectedTag);
+    const themes = useMemo(
+        () => Array.from(new Set(decks.flatMap((deck) => deck.themes))),
+        [decks],
+    );
 
-    function updateCatalog(page = 1) {
-        const params = new URLSearchParams();
+    const filteredDecks = useMemo(() => {
+        const normalizedSearch = search.trim().toLowerCase();
 
-        if (searchInput.trim()) {
-            params.set("search", searchInput.trim());
-        }
+        return decks.filter((deck) => {
+            const matchesSearch =
+                !normalizedSearch ||
+                deck.name.toLowerCase().includes(normalizedSearch) ||
+                deck.themes.some((theme) =>
+                    theme.toLowerCase().includes(normalizedSearch),
+                );
 
-        if (tagInput) {
-            params.set("tag", tagInput);
-        }
+            const matchesTheme =
+                !selectedTheme || deck.themes.includes(selectedTheme);
 
-        params.set("page", String(page));
-
-        router.push(`${pathname}?${params.toString()}`);
-    }
-
-
+            return matchesSearch && matchesTheme;
+        });
+    }, [decks, search, selectedTheme]);
 
     return (
         <main>
             <h1>Vocabulary catalogue</h1>
 
-            <form
-                onSubmit={(event) => {
-                    event.preventDefault();
-                    updateCatalog();
-                }}
-            >
+            <label>
+                Search decks
                 <input
-                    value={searchInput}
-                    onChange={(event) => setSearchInput(event.target.value)}
-                    placeholder="Search decks or vocabulary..."
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                    placeholder="Search decks or themes..."
                 />
+            </label>
 
+            <label>
+                Theme
                 <select
-                    value={tagInput}
-                    onChange={(event) => setTagInput(event.target.value)}
+                    value={selectedTheme}
+                    onChange={(event) => setSelectedTheme(event.target.value)}
                 >
-                    <option value="">All categories</option>
-
-                    {tags.map((tag) => (
-                        <option key={tag} value={tag}>
-                            {tag}
+                    <option value="">All themes</option>
+                    {themes.map((theme) => (
+                        <option key={theme} value={theme}>
+                            {theme}
                         </option>
                     ))}
                 </select>
+            </label>
 
-                <button type="submit">
-                    Search
-                </button>
-            </form>
+            <p>{filteredDecks.length} decks found</p>
 
-            <p>{total} decks found</p>
-
-            <div>
-                {decks.map((deck) => {
+            <ul>
+                {filteredDecks.map((deck) => {
                     const href = slotId
                         ? `/deck/${deck.id}?slotId=${encodeURIComponent(slotId)}`
                         : `/deck/${deck.id}`;
 
                     return (
-                        <Link key={deck.id} href={href}>
-                            {deck.name}
-                        </Link>
+                        <li key={deck.id}>
+                            <Link href={href}>{deck.name}</Link>
+                            <p>{deck.themes.join(", ")}</p>
+                        </li>
                     );
                 })}
-            </div>
-
-            <div>
-                <button
-                    onClick={() => updateCatalog(currentPage - 1)}
-                    disabled={currentPage <= 1}
-                >
-                    Previous
-                </button>
-
-                <span>
-                    Page {currentPage} of {totalPages}
-                </span>
-
-                <button
-                    onClick={() => updateCatalog(currentPage + 1)}
-                    disabled={currentPage >= totalPages}
-                >
-                    Next
-                </button>
-            </div>
+            </ul>
         </main>
     );
 }
