@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Flashcard } from "@/public/data";
+import type { Flashcard } from "@/lib/data";
 
 type Props = {
     cards: Flashcard[];
