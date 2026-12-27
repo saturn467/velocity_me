@@ -1,4 +1,4 @@
-import { decks } from "@/public/data";
+import { decks } from "@/lib/data";
 import { DecksClient } from "./decksClient";
 
 type Props = {
