@@ -1,4 +1,4 @@
-import { deckWords } from "@/public/data";
+import { deckWords } from "@/lib/data";
 
 type Props = {
     params: Promise<{
