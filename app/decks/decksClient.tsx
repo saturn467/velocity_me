@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import type { PlaceholderDeck } from "@/public/data";
+import type { PlaceholderDeck } from "@/lib/data";
 
 type Props = {
     decks: PlaceholderDeck[];
