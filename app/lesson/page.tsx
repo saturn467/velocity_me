@@ -1,5 +1,5 @@
 import { questions } from "@/lib/data";
-import LessonClient from "./lesson_client";
+import LessonClient from "./LessonClient";
 
 type Props = {
     searchParams: Promise<{
