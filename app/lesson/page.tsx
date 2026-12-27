@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { questions } from "@/lib/data";
 import LessonClient from "./LessonClient";
 
@@ -8,7 +9,7 @@ type Props = {
     }>;
 };
 
-export default async function LessonPage({ searchParams }: Props) {
+async function LessonPageContent({ searchParams }: Props) {
     const { deckId, lesson } = await searchParams;
 
     return (
@@ -17,5 +18,13 @@ export default async function LessonPage({ searchParams }: Props) {
             deckId={deckId}
             lessonNumber={Number(lesson ?? 1)}
         />
+    );
+}
+
+export default function LessonPage(props: Props) {
+    return (
+        <Suspense fallback={<p>Loading lesson...</p>}>
+            <LessonPageContent searchParams={props.searchParams} />
+        </Suspense>
     );
 }
