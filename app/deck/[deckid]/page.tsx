@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { deckWords } from "@/lib/data";
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
     }>;
 };
 
-export default async function DeckPage({ params, searchParams }: Props) {
+async function DeckPageContent({ params, searchParams }: Props) {
     const { deckid } = await params;
     const { slotId } = await searchParams;
 
@@ -48,5 +49,13 @@ export default async function DeckPage({ params, searchParams }: Props) {
                 </form>
             )}
         </main>
+    );
+}
+
+export default function DeckPage(props: Props) {
+    return (
+        <Suspense fallback={<p>Loading deck...</p>}>
+            <DeckPageContent params={props.params} searchParams={props.searchParams} />
+        </Suspense>
     );
 }
