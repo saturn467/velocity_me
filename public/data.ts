@@ -1,7 +1,47 @@
-// 5 kinds of data one for slots one for lesson one for flashcard session one for flashcard route one for decks one for deckwords
-import {useState} from "react";
+// Placeholder data for the learning path, lessons, flashcards and deck catalogue.
 
-const slots: LearningPathItem[] = [
+export type LearningPathItem = {
+    id: number;
+    name: string;
+    deckId: number;
+    deckName: string;
+    lessonsCompleted: number;
+    unlocked: boolean;
+};
+
+export type Flashcard = {
+    id: number;
+    front: string;
+    back: string;
+};
+
+export type MultipleChoiceQuestion = {
+    id: number;
+    question: string;
+    options: string[];
+    answer: string;
+};
+
+export type FlashcardQuestion = {
+    id: number;
+    front: string;
+    back: string;
+};
+
+export type LessonQuestion = MultipleChoiceQuestion | FlashcardQuestion;
+
+export type PlaceholderDeck = {
+    id: number;
+    name: string;
+    themes: string[];
+};
+
+export type DeckWord = {
+    english: string;
+    french: string;
+};
+
+export const slots: LearningPathItem[] = [
     {
         id: 1,
         name: "Slot 1",
@@ -28,48 +68,37 @@ const slots: LearningPathItem[] = [
     },
 ];
 
-const flashcards = [
+export const flashcards: Flashcard[] = [
+    { id: 1, front: "Bonjour", back: "Hello" },
+    { id: 2, front: "Merci", back: "Thank you" },
+    { id: 3, front: "Au revoir", back: "Goodbye" },
+    { id: 4, front: "Cependant", back: "However" },
+    { id: 5, front: "Pourtant", back: "Nevertheless" },
+];
+
+// This placeholder data can later be generated from cards and a lesson number.
+export const questions: LessonQuestion[] = [
     {
         id: 1,
-        front: "Bonjour",
-        back: "Hello",
+        question: "cat",
+        options: ["chat", "chien", "oiseau", "cochon"],
+        answer: "cat",
     },
     {
         id: 2,
-        front: "Merci",
-        back: "Thank you",
-    },
-    {
-        id: 3,
-        front: "Au revoir",
-        back: "Goodbye",
-    },
-    {
-        id: 4,
-        front: "Cependant",
-        back: "However",
-    },
-    {
-        id: 5,
-        front: "Pourtant",
-        back: "Nevertheless",
+        front: "dog",
+        back: "chien",
     },
 ];
 
-// keep in mind this is produced from a function of cards and lesson number
-const questions = [
-    {id: 1, question: "cat", options: ["chat", "chien", "oiseau", "cochon"], answer: "cat"},
-    {id: 2, front: "dog", back: "chien"},
-]
-
-const decks = [
+export const decks: PlaceholderDeck[] = [
     {
         name: "ggg",
         id: 1,
-        themes: ["love","death","robots"]
-    }
-]
+        themes: ["love", "death", "robots"],
+    },
+];
 
-const deckWords = [
-    {english: "cat", french: "chat"}
-]
+export const deckWords: DeckWord[] = [
+    { english: "cat", french: "chat" },
+];
