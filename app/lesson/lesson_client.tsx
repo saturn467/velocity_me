@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { LessonQuestion } from "@/public/data";
+import type { LessonQuestion } from "@/lib/data";
 
 type Props = {
     questions: LessonQuestion[];
