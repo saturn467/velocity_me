@@ -1,5 +1,5 @@
 import LearningPath from "@/components/LearningPath";
-import { slots } from "@/public/data";
+import { slots } from "@/lib/data";
 
 export default function HomePage() {
     return (
