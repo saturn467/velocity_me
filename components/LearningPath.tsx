@@ -1,5 +1,5 @@
 import LearningPathPopover from "./LearningPathPopover";
-import type { LearningPathItem } from "@/public/data";
+import type { LearningPathItem } from "@/lib/data";
 
 type LearningPathProps = {
     items: LearningPathItem[];
