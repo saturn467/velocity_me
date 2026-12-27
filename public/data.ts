@@ -1,4 +1,4 @@
-// Placeholder data for the learning path, lessons, flashcards and deck catalogue.
+// Shared placeholder data used by the application routes.
 
 export type LearningPathItem = {
     id: number;
@@ -16,6 +16,7 @@ export type Flashcard = {
 };
 
 export type MultipleChoiceQuestion = {
+    type: "multiple-choice";
     id: number;
     question: string;
     options: string[];
@@ -23,6 +24,7 @@ export type MultipleChoiceQuestion = {
 };
 
 export type FlashcardQuestion = {
+    type: "flashcard";
     id: number;
     front: string;
     back: string;
@@ -76,15 +78,17 @@ export const flashcards: Flashcard[] = [
     { id: 5, front: "Pourtant", back: "Nevertheless" },
 ];
 
-// This placeholder data can later be generated from cards and a lesson number.
+// These question types are illustrative; lesson generation will replace them later.
 export const questions: LessonQuestion[] = [
     {
+        type: "multiple-choice",
         id: 1,
         question: "cat",
         options: ["chat", "chien", "oiseau", "cochon"],
-        answer: "cat",
+        answer: "chat",
     },
     {
+        type: "flashcard",
         id: 2,
         front: "dog",
         back: "chien",
