@@ -1,5 +1,5 @@
 import { decks } from "@/lib/data";
-import { DecksClient } from "./decksClient";
+import { DecksClient } from "./DecksClient";
 
 type Props = {
     searchParams: Promise<{
