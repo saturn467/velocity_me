@@ -1,4 +1,4 @@
-import { questions } from "@/public/data";
+import { questions } from "@/lib/data";
 import LessonClient from "./lesson_client";
 
 type Props = {
